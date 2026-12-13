@@ -1,0 +1,12 @@
+**/bin
+**/obj
+**/node_modules
+web/dist
+.git
+.idea
+.gradle
+app
+**/private-photos
+**/private-keys
+.env
+**/appsettings.Local.json

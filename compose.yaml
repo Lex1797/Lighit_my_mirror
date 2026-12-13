@@ -1,0 +1,57 @@
+name: image-rating-local
+services:
+  db:
+    image: postgres:18.1-alpine
+    environment:
+      POSTGRES_DB: image_rating
+      POSTGRES_USER: image_rating
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-development-only}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U image_rating -d image_rating"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+  model-init:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c", "until ollama list; do sleep 2; done; ollama pull qwen2.5vl:3b"]
+    depends_on:
+      - ollama
+  app:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Database: Host=db;Database=image_rating;Username=image_rating;Password=${POSTGRES_PASSWORD:-development-only}
+      Sms__AllowDevelopmentOtp: "true"
+      Inference__Enabled: "true"
+      Inference__Provider: ollama
+      Inference__Url: http://ollama:11434
+      Inference__Model: qwen2.5vl:3b
+      Inference__ExpectedModelVersion: qwen2.5vl:3b
+    ports:
+      - "127.0.0.1:5080:8080"
+    volumes:
+      - private-photos:/app/private-photos
+      - private-keys:/app/private-keys
+    depends_on:
+      db:
+        condition: service_healthy
+      model-init:
+        condition: service_completed_successfully
+volumes:
+  postgres-data:
+  private-photos:
+  private-keys:
+  ollama-data:

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Моё Приложение 3</string>
+    <string name="activity_title">Это активити</string>
+    <string name="hello_from_fragment">Привет из фрагмента</string>
+    <string name="click_me">Нажми меня</string>
+    <string name="button_clicked">Кнопка нажата!</string>
+</resources>

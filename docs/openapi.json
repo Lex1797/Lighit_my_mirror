@@ -1,0 +1,5276 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API оценки образа — локальная разработка",
+    "version": "0.1.0",
+    "description": "Контракт реализованных маршрутов локальной разработки. JSON UTF-8, UUID, даты UTC ISO8601. Модель, SMS, полная эксплуатационная приёмка и курсорная пагинация не поставлены."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5080/api/v1"
+    }
+  ],
+  "paths": {
+    "/config": {
+      "get": {
+        "summary": "Конфигурация интерфейса",
+        "operationId": "get_config",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Config"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/code": {
+      "post": {
+        "summary": "Запрос SMS-кода",
+        "operationId": "post_auth_code",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Code"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "summary": "Подтверждение телефона и регистрация",
+        "operationId": "post_auth_verify",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Verify"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Отзыв сессии",
+        "operationId": "post_auth_logout",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "Профиль владельца",
+        "operationId": "get_me",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Изменение псевдонима",
+        "operationId": "patch_me",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Alias"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удаление аккаунта",
+        "operationId": "delete_me",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/history": {
+      "get": {
+        "summary": "Собственные фото и результаты по сезонам (первые 50 фото)",
+        "operationId": "get_me_history",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Photo"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/export": {
+      "get": {
+        "summary": "ZIP после входа не старше 5 минут",
+        "operationId": "get_me_export",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Авторизованная выдача без кэширования",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/photos": {
+      "post": {
+        "summary": "Приватная загрузка с подтверждением прав",
+        "operationId": "post_photos",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Хранение ответа 24 часа. Тот же ключ с другим телом: 409."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Photo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/photos/{id}": {
+      "get": {
+        "summary": "Состояние собственного фото",
+        "operationId": "get_photos__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Photo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Немедленное скрытие и удаление файла обработчиком",
+        "operationId": "delete_photos__id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/photos/{id}/image": {
+      "get": {
+        "summary": "Авторизованная выдача JPEG без публичных ссылок",
+        "operationId": "get_photos__id__image",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Авторизованная выдача без кэширования",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/photos/{id}/rating": {
+      "get": {
+        "summary": "Результат собственного фото",
+        "operationId": "get_photos__id__rating",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Photo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/photos/{id}/publish": {
+      "post": {
+        "summary": "Публикация с отдельным согласием",
+        "operationId": "post_photos__id__publish",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Хранение ответа 24 часа. Тот же ключ с другим телом: 409."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Photo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Publish"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/photos/{id}/hide": {
+      "post": {
+        "summary": "Скрытие фото",
+        "operationId": "post_photos__id__hide",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/feed": {
+      "get": {
+        "summary": "Карточка без баллов и одноразовый токен на 10 минут",
+        "operationId": "get_feed",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feed"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/votes": {
+      "post": {
+        "summary": "Неизменяемый целочисленный голос",
+        "operationId": "post_votes",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Хранение ответа 24 часа. Тот же ключ с другим телом: 409."
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoteReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Vote"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/seasons/current": {
+      "get": {
+        "summary": "Текущий квартал Europe/Moscow",
+        "operationId": "get_seasons_current",
+        "parameters": [],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Season"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/seasons/{season}/ranking": {
+      "get": {
+        "summary": "До 50 результатов с N≥20",
+        "operationId": "get_seasons__season__ranking",
+        "parameters": [
+          {
+            "name": "season",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RankingRow"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reports": {
+      "post": {
+        "summary": "Жалоба",
+        "operationId": "post_reports",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Report"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/blocks": {
+      "post": {
+        "summary": "Блокировка участника",
+        "operationId": "post_blocks",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Block"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/auth": {
+      "post": {
+        "summary": "Пароль и одноразовый код TOTP",
+        "operationId": "post_admin_auth",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminLogin"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/me": {
+      "get": {
+        "summary": "Состояние отдельной сессии модератора",
+        "operationId": "get_admin_me",
+        "parameters": [],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/logout": {
+      "post": {
+        "summary": "Выход модератора",
+        "operationId": "post_admin_logout",
+        "parameters": [
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/reports": {
+      "get": {
+        "summary": "До 50 жалоб, фильтр state",
+        "operationId": "get_admin_reports",
+        "parameters": [],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminReport"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/reports/{id}/image": {
+      "get": {
+        "summary": "Просмотр фото по жалобе",
+        "operationId": "get_admin_reports__id__image",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Авторизованная выдача без кэширования",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/reports/{id}/decision": {
+      "post": {
+        "summary": "Решение только по необработанной жалобе",
+        "operationId": "post_admin_reports__id__decision",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-CSRF-Token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешное изменение без тела"
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/audit": {
+      "get": {
+        "summary": "Последние 50 действий",
+        "operationId": "get_admin_audit",
+        "parameters": [],
+        "security": [
+          {
+            "adminSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Audit"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ошибка API",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "quota",
+                  "message": "Лимит исчерпан.",
+                  "field_errors": {},
+                  "request_id": "trace-id"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session"
+      },
+      "adminSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "admin_session"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "field_errors": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "request_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "field_errors",
+          "request_id"
+        ]
+      },
+      "Code": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "example": "+79991234567"
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      },
+      "Verify": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$"
+          },
+          "birth": {
+            "type": "string",
+            "format": "date"
+          },
+          "alias": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "accepted": {
+            "type": "boolean"
+          },
+          "termsVersion": {
+            "type": "string",
+            "example": "2026-11-24"
+          }
+        },
+        "required": [
+          "phone",
+          "code",
+          "birth",
+          "alias",
+          "accepted",
+          "termsVersion"
+        ]
+      },
+      "Alias": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "alias"
+        ]
+      },
+      "Upload": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "own_photo": {
+            "type": "string",
+            "enum": [
+              "true"
+            ]
+          }
+        },
+        "required": [
+          "file",
+          "own_photo"
+        ]
+      },
+      "Publish": {
+        "type": "object",
+        "properties": {
+          "consent": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "consent"
+        ]
+      },
+      "Vote": {
+        "type": "object",
+        "properties": {
+          "photoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seasonId": {
+            "type": "string",
+            "example": "2026-Q4"
+          },
+          "issueToken": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "photoId",
+          "seasonId",
+          "issueToken",
+          "value"
+        ]
+      },
+      "Report": {
+        "type": "object",
+        "properties": {
+          "photoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "foreign_photo",
+              "minor",
+              "unsafe",
+              "name",
+              "fraud",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "photoId",
+          "reason"
+        ]
+      },
+      "Block": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "userId"
+        ]
+      },
+      "AdminLogin": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "format": "password"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$"
+          }
+        },
+        "required": [
+          "username",
+          "password",
+          "code"
+        ]
+      },
+      "Decision": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "dismiss",
+              "hide",
+              "block",
+              "invalidate"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "voterId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "action",
+          "reason"
+        ]
+      },
+      "Config": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "termsVersion": {
+            "type": "string"
+          },
+          "development": {
+            "type": "boolean"
+          },
+          "inferenceReady": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "termsVersion",
+          "development",
+          "inferenceReady"
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "csrf": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "csrf"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "alias": {
+            "type": "string"
+          },
+          "birth": {
+            "type": "string",
+            "format": "date"
+          },
+          "publicAllowed": {
+            "type": "boolean"
+          },
+          "termsVersion": {
+            "type": "string"
+          },
+          "csrf": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "alias",
+          "birth",
+          "publicAllowed",
+          "termsVersion",
+          "csrf"
+        ]
+      },
+      "Photo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "uploaded",
+              "queued",
+              "analyzing",
+              "ready",
+              "published",
+              "hidden",
+              "error",
+              "rejected",
+              "review",
+              "deleting",
+              "deleted"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "ai": {
+            "type": "number",
+            "nullable": true
+          },
+          "model_version": {
+            "type": "string"
+          },
+          "preprocessing_version": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "nullable": true
+          },
+          "community": {
+            "type": "number",
+            "nullable": true
+          },
+          "votes": {
+            "type": "integer"
+          },
+          "preliminary": {
+            "type": "boolean"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "season": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "reason",
+          "ai",
+          "model_version",
+          "preprocessing_version",
+          "rating",
+          "community",
+          "votes",
+          "preliminary",
+          "published",
+          "created",
+          "season"
+        ]
+      },
+      "CodeReceipt": {
+        "type": "object",
+        "properties": {
+          "expires_in": {
+            "type": "integer",
+            "example": 300
+          },
+          "resend_after": {
+            "type": "integer",
+            "example": 60
+          },
+          "development_code": {
+            "type": "string",
+            "nullable": true,
+            "description": "Только явно включённый Development. В production null."
+          }
+        },
+        "required": [
+          "expires_in",
+          "resend_after",
+          "development_code"
+        ]
+      },
+      "Feed": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "object",
+            "properties": {
+              "photo_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "user_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "alias": {
+                "type": "string"
+              },
+              "season_id": {
+                "type": "string"
+              },
+              "issue_token": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "photo_id",
+              "user_id",
+              "alias",
+              "season_id",
+              "issue_token"
+            ],
+            "nullable": true
+          },
+          "remaining_today": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "item",
+          "remaining_today"
+        ]
+      },
+      "VoteReceipt": {
+        "type": "object",
+        "properties": {
+          "vote_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "remaining_today": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "vote_id",
+          "value",
+          "remaining_today"
+        ]
+      },
+      "Season": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Europe/Moscow"
+          },
+          "minimum_votes": {
+            "type": "integer",
+            "example": 20
+          }
+        },
+        "required": [
+          "id",
+          "timezone",
+          "minimum_votes"
+        ]
+      },
+      "RankingRow": {
+        "type": "object",
+        "properties": {
+          "photoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "alias": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number",
+            "nullable": false
+          },
+          "votes": {
+            "type": "integer"
+          },
+          "reached": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "photoId",
+          "alias",
+          "rating",
+          "votes",
+          "reached"
+        ]
+      },
+      "ReportReceipt": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state"
+        ]
+      },
+      "AdminReport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "photoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "photoId",
+          "reason",
+          "state",
+          "created"
+        ]
+      },
+      "Audit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actor": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "actor",
+          "action",
+          "target",
+          "reason",
+          "created"
+        ]
+      }
+    }
+  }
+}
